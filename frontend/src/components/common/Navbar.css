@@ -261,7 +261,7 @@
   width: 100%;
 }
 
-/* =============== RESPONSIVE BREAKPOINTS =============== */
+
 
 @media (max-width: 768px) {
   .navbar-links {
@@ -303,5 +303,155 @@
 
   .burger-btn {
     flex-shrink: 0;
+  }
+}
+
+/* ================= EXTRA RESPONSIVE ================= */
+
+@media (max-width: 1200px) {
+  .navbar {
+    padding: 0.75rem 1rem;
+  }
+
+  .navbar-links {
+    gap: 0.9rem;
+  }
+
+  .navbar-right {
+    gap: 0.75rem;
+  }
+}
+
+@media (max-width: 992px) {
+  .navbar-links {
+    gap: 0.7rem;
+  }
+
+  .navbar-links span {
+    font-size: 0.9rem;
+  }
+
+  .navbar-left {
+    font-size: 1.2rem;
+  }
+
+  .icon-button {
+    font-size: 1.2rem;
+  }
+
+  .navbar-username {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: 12px 16px;
+  }
+
+  .navbar-links {
+    display: none;
+  }
+
+  .navbar-user {
+    display: none;
+  }
+
+  .burger-btn {
+    display: flex;
+  }
+
+  .navbar-right {
+    gap: 10px;
+  }
+
+  .drawer {
+    width: 280px;
+    left: -300px;
+  }
+
+  .drawer.open {
+    left: 0;
+  }
+}
+
+@media (max-width: 576px) {
+  .navbar {
+    padding: 10px 14px;
+  }
+
+  .navbar-left {
+    font-size: 1.05rem;
+  }
+
+  .icon-buttons {
+    padding: 4px 8px;
+    gap: 6px;
+  }
+
+  .icon-button {
+    font-size: 1.15rem;
+  }
+
+  .language-select {
+    font-size: 0.8rem;
+    padding: 4px 6px;
+  }
+
+  .theme-toggle-btn {
+    padding: 5px;
+  }
+
+  .drawer {
+    width: 260px;
+  }
+}
+
+@media (max-width: 400px) {
+  .navbar {
+    padding: 10px;
+  }
+
+  .navbar-left {
+    font-size: 0.95rem;
+  }
+
+  .theme-toggle-btn {
+    display: none;
+  }
+
+  .icon-buttons {
+    padding: 2px 6px;
+  }
+
+  .icon-button {
+    font-size: 1rem;
+  }
+
+  .language-select {
+    width: 60px;
+    font-size: 0.75rem;
+  }
+
+  .drawer {
+    width: 240px;
+  }
+}
+
+@media (max-width: 340px) {
+  .navbar-left {
+    font-size: 0.85rem;
+  }
+
+  .language-select {
+    display: none;
+  }
+
+  .icon-buttons {
+    gap: 4px;
+  }
+
+  .drawer {
+    width: 220px;
   }
 }

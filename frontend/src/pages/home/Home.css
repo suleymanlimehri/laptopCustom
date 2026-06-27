@@ -1,12 +1,14 @@
 .home-container {
   position: relative;
   width: 100%;
-  height: 100vh;
+  min-height: 100vh;
   background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
   display: flex;
   justify-content: center;
   align-items: center;
   overflow: hidden;
+  padding: 20px;
+  box-sizing: border-box;
   font-family: Arial, sans-serif;
 }
 
@@ -22,8 +24,8 @@
 .glass-card {
   position: relative;
   z-index: 1;
-  max-width: 500px;
-  width: 90%;
+  max-width: 540px;
+  width: 100%;
   padding: 40px 30px;
   backdrop-filter: blur(20px);
   background: rgba(255, 255, 255, 0.1);
@@ -34,6 +36,7 @@
   color: #fff;
   animation: fadeIn 1s ease-in-out;
   transition: all 0.3s ease;
+  box-sizing: border-box;
 }
 
 .main-title {
@@ -134,3 +137,58 @@
   }
 }
 
+
+@media (max-width: 576px) {
+  .home-container {
+    padding: 20px;
+  }
+
+  .glass-card {
+    width: 100%;
+    max-width: 100%;
+    padding: 20px;
+    border-radius: 16px;
+  }
+
+  .main-title {
+    font-size: 1.5rem;
+    line-height: 1.3;
+  }
+
+  .subtitle {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 24px;
+  }
+
+  .btn {
+    width: 100%;
+    padding: 12px;
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .home-container {
+    padding: 16px;
+  }
+
+  .glass-card {
+    padding: 18px;
+  }
+
+  .main-title {
+    font-size: 1.3rem;
+    line-height: 1.3;
+  }
+
+  .subtitle {
+    font-size: 0.85rem;
+  }
+
+  .btn {
+    width: 100%;
+    padding: 11px;
+    font-size: 0.9rem;
+  }
+}

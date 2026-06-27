@@ -5,6 +5,9 @@
   color: #f9fafb;
   min-height: 100vh;
   font-family: Arial, sans-serif;
+  width: 100%;
+box-sizing: border-box;
+overflow-x: hidden;
 }
 
 .checkout-page h1 {
@@ -24,6 +27,7 @@
 
 .checkout-card {
   background: #1e293b;
+  box-sizing:border-box;
   border-radius: 12px;
   padding: 1rem;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
@@ -90,6 +94,8 @@
   max-width: 600px;
   margin: 0 auto;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7);
+  width:100%;
+box-sizing:border-box;
 }
 
 .checkout-summary h2 {
@@ -252,6 +258,7 @@
 }
 
 .modal-box input {
+  box-sizing:border-box;
   width: 100%;
   margin-bottom: 0.75rem;
   padding: 0.5rem;
@@ -466,4 +473,147 @@
 
 .checkout-page.light .cancel-btn:hover {
   background-color: #dc2626;
+}
+
+@media (max-width:992px){
+
+.checkout-items{
+grid-template-columns:repeat(2,1fr);
+gap:20px;
+}
+
+.checkout-summary{
+max-width:100%;
+}
+
+}
+
+@media (max-width:768px){
+
+.checkout-page{
+padding:20px 14px;
+}
+
+.checkout-page h1{
+font-size:1.8rem;
+}
+
+.checkout-items{
+grid-template-columns:1fr;
+}
+
+.checkout-card{
+padding:18px;
+}
+
+.checkout-image{
+height:220px;
+}
+
+.payment-methods,
+.shipping-options{
+flex-direction:column;
+gap:10px;
+}
+
+.payment-methods label,
+.shipping-options label{
+width:100%;
+box-sizing:border-box;
+}
+
+.promo-code{
+flex-direction:column;
+}
+
+.promo-code input,
+.promo-code button{
+width:100%;
+box-sizing:border-box;
+}
+
+.shipping-input{
+box-sizing:border-box;
+}
+
+.place-order-button{
+width:100%;
+}
+
+.modal-box{
+padding:24px 18px;
+}
+
+.modal-buttons{
+flex-direction:column;
+}
+
+.confirm-btn,
+.cancel-btn{
+width:100%;
+}
+
+}
+
+@media (max-width:576px){
+
+.checkout-page{
+padding:16px 10px;
+}
+
+.checkout-page h1{
+font-size:1.5rem;
+}
+
+.checkout-summary{
+padding:18px;
+}
+
+.checkout-card{
+padding:14px;
+}
+
+.checkout-info h3{
+font-size:1rem;
+}
+
+.checkout-info p{
+font-size:.9rem;
+}
+
+.checkout-image{
+height:180px;
+}
+
+.modal-box{
+padding:18px 14px;
+}
+
+}
+
+@media (max-width:400px){
+
+.checkout-page h1{
+font-size:1.3rem;
+}
+
+.checkout-summary h2{
+font-size:1.2rem;
+}
+
+.checkout-card{
+padding:12px;
+}
+
+.checkout-image{
+height:150px;
+}
+
+.confirm-btn,
+.cancel-btn,
+.place-order-button{
+font-size:.9rem;
+padding:12px;
+}
+
 }

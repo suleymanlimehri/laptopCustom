@@ -1,14 +1,17 @@
 .config-page {
-    margin-top: 50px;
+  margin-top: 50px;
   background: linear-gradient(135deg, #0f172a, #1e293b, #0f172a);
   min-height: 100vh;
   padding: 60px 20px;
+  width: 100%;
+  box-sizing: border-box;
   display: flex;
   justify-content: center;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
 .config-card {
+  box-sizing: border-box;
   background: rgba(17, 24, 39, 0.85);
   border-radius: 20px;
   padding: 40px;
@@ -43,6 +46,7 @@
 }
 
 .config-product-image {
+  display: block;
   width: 100%;
   max-width: 500px;
   border-radius: 16px;
@@ -355,4 +359,102 @@
     padding: 12px 24px;
     font-size: 0.9rem;
   }
+}
+
+
+@media (max-width: 768px) {
+
+  .config-page{
+    padding:30px 14px;
+  }
+
+  .config-card{
+    padding:22px 16px;
+    gap:24px;
+  }
+
+  .config-title{
+    font-size:1.8rem;
+  }
+
+  .config-product-image{
+    max-width:100%;
+  }
+
+  .config-options{
+    width:100%;
+  }
+
+  .options-section{
+    max-width:100%;
+  }
+
+  .option-list{
+    justify-content:flex-start;
+  }
+
+  .option-item{
+    width:100%;
+    text-align:center;
+    box-sizing:border-box;
+  }
+
+  .add-to-cart-button{
+    width:100%;
+  }
+
+}
+
+@media (max-width:576px){
+
+  .config-page{
+    padding:24px 12px;
+  }
+
+  .config-title{
+    font-size:1.6rem;
+  }
+
+  .config-section-title{
+    font-size:1.4rem;
+  }
+
+  .product-description{
+    font-size:.95rem;
+  }
+
+  .product-price{
+    font-size:1.3rem;
+  }
+
+  .final-price{
+    font-size:1.3rem;
+  }
+
+  .option-category{
+    padding:12px;
+  }
+
+}
+
+@media (max-width:400px){
+
+  .config-card{
+    padding:16px 12px;
+  }
+
+  .config-title{
+    font-size:1.35rem;
+  }
+
+  .option-item{
+    font-size:.85rem;
+    padding:10px;
+  }
+
+  .add-to-cart-button{
+    font-size:.9rem;
+    padding:12px;
+  }
+
 }

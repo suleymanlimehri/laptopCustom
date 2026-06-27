@@ -58,54 +58,70 @@ export default function Checkout() {
     }
   };
 
-  const handleCompletePayment = () => {
-    if (shippingAddress.trim().length < 10) {
-      setErrorMessage(t.invalidAddress);
+const handleCompletePayment = () => {
+  if (shippingAddress.trim().length < 10) {
+    setErrorMessage(t.invalidAddress);
+    return;
+  }
+
+  setErrorMessage('');
+
+  if (paymentMethod === 'Card') {
+    setShowCardModal(true);
+  } else {
+    setShowModal(true);
+  }
+};
+
+const handleConfirmOrder = async () => {
+  if (paymentMethod === 'Card') {
+    if (!cardNumber.trim() || !cardExpiry.trim() || !cardCVV.trim()) {
+      setErrorMessage('Please fill in all card details.');
       return;
     }
-    if (paymentMethod === 'Card') {
-      setShowCardModal(true);
-    } else {
-      setShowModal(true);
-    }
-  };
+  }
 
-  const handleConfirmOrder = async () => {
-    setProcessing(true);
-    setErrorMessage('');
-    try {
-      const userId = localStorage.getItem('userId');
-      const token = localStorage.getItem('token');
+  setProcessing(true);
+  setErrorMessage('');
 
-      // Correct mapping: use productId
-      const items = cartItems.map(item => ({
-        product: item.productId,  // Corrected
-        quantity: item.prices?.length || 1,
-        price: item.prices?.reduce((a, b) => a + b, 0) || 0,
-        selectedOptions: item.selectedOptions || {},
-      }));
+  try {
+    const userId = localStorage.getItem('userId');
+    const token = localStorage.getItem('token');
 
-      await axios.post('/api/orders', {
+    const items = cartItems.map(item => ({
+      product: item.productId,
+      quantity: item.prices?.length || 1,
+      price: item.prices?.reduce((a, b) => a + b, 0) || 0,
+      selectedOptions: item.selectedOptions || {},
+    }));
+
+    await axios.post(
+      '/api/orders',
+      {
         userId,
         items,
         shippingAddress,
         totalAmount: calculateTotal(),
-      }, {
-        headers: { Authorization: `Bearer ${token}` },  
-      });
+      },
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
 
-      localStorage.removeItem('cart');
-      setCartItems([]);
-      navigate('/success');
-    } catch (err) {
-      console.error(err);
-      setErrorMessage(t.failedOrder);
-    } finally {
-      setProcessing(false);
-      setShowModal(false);
-      setShowCardModal(false);
-    }
-  };
+    localStorage.removeItem('cart');
+    setCartItems([]);
+    navigate('/success');
+  } catch (err) {
+    console.error(err);
+    setErrorMessage(t.failedOrder);
+  } finally {
+    setProcessing(false);
+    setShowModal(false);
+    setShowCardModal(false);
+  }
+};
 
   return (
     <div className={`checkout-page ${theme}`}>
@@ -208,13 +224,13 @@ export default function Checkout() {
 
             {errorMessage && <p className="error-message">{errorMessage}</p>}
 
-            <button
-              onClick={handleCompletePayment}
-              className="place-order-button"
-              disabled={processing || shippingAddress.trim().length < 10}
-            >
-              {processing ? t.processing : t.completePayment}
-            </button>
+<button
+  onClick={handleCompletePayment}
+  className="place-order-button"
+  disabled={processing || shippingAddress.trim().length < 10}
+>
+  {processing ? t.processing : t.completePayment}
+</button>
           </div>
         </>
       )}
