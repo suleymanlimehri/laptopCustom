@@ -10,10 +10,11 @@ import orderRoutes from './routes/orderRoute.js';
 import categoryRoutes from './routes/categoryRoutes.js';
 import chatRoutes from './routes/chatRoute.js';
 import offerRoutes from './routes/offers.js';
+import seedRoutes from "./routes/seedRoutes.js";
+import stripeRoutes from "./routes/stripeRoute.js";
 
 dotenv.config();
 
-// Google DNS istifadə et
 dns.setServers(['8.8.8.8']);
 
 console.log("DNS:", dns.getServers());
@@ -39,7 +40,8 @@ app.use('/api/products', productRoutes);
 app.use('/api/offers', offerRoutes);
 app.use('/api/orders', orderRoutes);
 app.use('/api/chat', chatRoutes);
-
+app.use("/api/seed", seedRoutes);
+app.use("/api/stripe", stripeRoutes);
 app.use((req, res, next) => {
   res.setHeader('Cross-Origin-Opener-Policy', 'same-origin');
   res.setHeader('Cross-Origin-Embedder-Policy', 'require-corp');
