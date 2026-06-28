@@ -4,3 +4,111 @@ a {
   color: rgb(240 246 255);
 }
 
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+  transition: background-color 0.3s ease;
+}
+
+body[data-theme="dark"] {
+  background-color: #0f172a;
+  color: #fff;
+}
+
+body[data-theme="light"] {
+  background-color: #f8fafc;
+  color: #111827;
+}
+/* ================= DARK ================= */
+
+body[data-theme="dark"] .kpi-card,
+body[data-theme="dark"] .chart-box,
+body[data-theme="dark"] .dashboard-widget{
+    background:#1e1e1e;
+    border:1px solid #2f2f2f;
+}
+
+body[data-theme="dark"] .kpi-card h1,
+body[data-theme="dark"] .dashboard-widget,
+body[data-theme="dark"] .chart-box{
+    color:#fff;
+}
+
+body[data-theme="dark"] .kpi-card h4{
+    color:#9ca3af;
+}
+
+body[data-theme="dark"] .chart-box h3{
+    color:#00ffe0;
+}
+
+body[data-theme="dark"] .widget-row{
+    border-bottom:1px solid #333;
+}
+
+body[data-theme="dark"] .hover-popover{
+    background:rgba(15,23,42,.96);
+    color:white;
+    border:1px solid rgba(255,255,255,.08);
+    box-shadow:0 20px 40px rgba(0,0,0,.5);
+}
+
+body[data-theme="dark"] .popover-order{
+    border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+body[data-theme="dark"] .popover-total{
+    color:#00ffe0;
+}
+
+
+/* ================= LIGHT ================= */
+
+body[data-theme="light"] .kpi-card,
+body[data-theme="light"] .chart-box,
+body[data-theme="light"] .dashboard-widget{
+    background:#ffffff;
+    border:1px solid #e5e7eb;
+}
+
+body[data-theme="light"] .kpi-card h1,
+body[data-theme="light"] .dashboard-widget,
+body[data-theme="light"] .chart-box{
+    color:#111827;
+}
+
+body[data-theme="light"] .kpi-card h4{
+    color:#6b7280;
+}
+
+body[data-theme="light"] .chart-box h3{
+    color:#2563eb;
+}
+
+body[data-theme="light"] .widget-row{
+    border-bottom:1px solid #e5e7eb;
+}
+
+body[data-theme="light"] .hover-popover{
+    background:#ffffff;
+    color:#111827;
+    border:1px solid #d1d5db;
+    box-shadow:0 12px 30px rgba(0,0,0,.12);
+}
+
+body[data-theme="light"] .popover-order{
+    border-bottom:1px solid #e5e7eb;
+}
+
+body[data-theme="light"] .popover-total{
+    color:#2563eb;
+}
+body[data-theme="light"] .revenue{
+    background:linear-gradient(135deg,#3b82f6,#60a5fa);
+}
+
+body[data-theme="dark"] .revenue{
+    background:linear-gradient(135deg,#4f46e5,#7c3aed);
+}

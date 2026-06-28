@@ -78,7 +78,7 @@ export default function Cart() {
   }
 
   return (
-    <div className={`cart-page ${theme}`}>
+    <div className={`cart-page ${theme}` }>
       <h1 className="cart-title">{t.yourCart}</h1>
       <div className="cart-controls">
         <button className="clear-cart-btn" onClick={clearCart}>

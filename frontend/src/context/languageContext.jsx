@@ -1,18 +1,18 @@
-import React, { createContext, useState, useContext } from 'react';
+import React, { createContext, useState, useContext } from "react";
 
 export const languageData = {
   en: {
-    home: 'Home',
-    catalog: 'Catalog',
-    cart: 'Cart',
-    checkout: 'Checkout',
-    logout: 'Logout',
-    language: 'Language',
-    hello: 'Hello',
-    orderhistory: 'Order History',
-    faq: 'FAQ',
-    contact: 'Contact',
-    aboutus: 'About Us',
+    home: "Home",
+    catalog: "Catalog",
+    cart: "Cart",
+    checkout: "Checkout",
+    logout: "Logout",
+    language: "Language",
+    hello: "Hello",
+    orderhistory: "Order History",
+    faq: "FAQ",
+    contact: "Contact",
+    aboutus: "About Us",
     more: "more",
     logo: "My store",
     OpenAIChatbot: " OpenAI Chatbot",
@@ -25,7 +25,7 @@ export const languageData = {
       priceLowHigh: "Price Low → High",
       priceHighLow: "Price High → Low",
       noResults: "No products found.",
-      loading: "Loading..."
+      loading: "Loading...",
     },
     checkoutPage: {
       checkout: "Checkout",
@@ -56,35 +56,35 @@ export const languageData = {
       expiryDate: "Expiry Date",
       cvv: "CVV",
       pay: "✅ Pay",
-      failedOrder: "❌ Failed to place the order. Please try again."
+      failedOrder: "❌ Failed to place the order. Please try again.",
     },
     productDetails: {
-      home: 'Home',
-      catalog: 'Catalog',
-      inStock: 'In Stock',
-      outOfStock: 'Out of Stock',
-      price: 'Price',
-      reviews: 'reviews',
-      brand: 'Brand',
-      processor: 'Processor',
-      ram: 'RAM',
-      storage: 'Storage',
-      display: 'Display',
-      gpu: 'GPU',
-      configure: 'Configure This Laptop',
-      share: 'Share',
-      copied: 'Link copied!',
-      youMayAlsoLike: 'You May Also Like',
-      loading: 'Loading...',
-      notFound: 'Product not found.',
-      integre: "Integrated"
+      home: "Home",
+      catalog: "Catalog",
+      inStock: "In Stock",
+      outOfStock: "Out of Stock",
+      price: "Price",
+      reviews: "reviews",
+      brand: "Brand",
+      processor: "Processor",
+      ram: "RAM",
+      storage: "Storage",
+      display: "Display",
+      gpu: "GPU",
+      configure: "Configure This Laptop",
+      share: "Share",
+      copied: "Link copied!",
+      youMayAlsoLike: "You May Also Like",
+      loading: "Loading...",
+      notFound: "Product not found.",
+      integre: "Integrated",
     },
     productConfigure: {
-      loading: 'Loading...',
-      basePrice: 'Base Price',
-      configureTitle: 'Configure Your Laptop',
-      totalPrice: 'Total Price',
-      addToCart: 'Add to Cart'
+      loading: "Loading...",
+      basePrice: "Base Price",
+      configureTitle: "Configure Your Laptop",
+      totalPrice: "Total Price",
+      addToCart: "Add to Cart",
     },
     cartPage: {
       yourCart: "🛒 Your Cart",
@@ -97,7 +97,7 @@ export const languageData = {
       totalForItem: "Total for Item",
       total: "Total",
       proceed: "Proceed to Checkout",
-      remove: "Remove"
+      remove: "Remove",
     },
     ordersPage: {
       title: "My Orders",
@@ -110,7 +110,7 @@ export const languageData = {
       unknownProduct: "Unknown Product",
       cancelledStatus: "Cancelled",
       pendingStatus: "Pending",
-      paidStatus: "Paid"
+      paidStatus: "Paid",
     },
     successPage: {
       title: "✅ Payment Successful!",
@@ -120,7 +120,7 @@ export const languageData = {
       backToCatalog: "🏠 Back to Catalog",
       viewOrders: "📦 View My Orders",
       redirecting: "Redirecting to Catalog in",
-      seconds: "seconds..."
+      seconds: "seconds...",
     },
     cancelPage: {
       title: "❌ Payment Cancelled",
@@ -129,85 +129,101 @@ export const languageData = {
         "“Failure is simply the opportunity to begin again.”",
         "“Don’t worry! Even the best fail sometimes.”",
         "“Retry and success is yours!”",
-        "“Every setback is a setup for a comeback.”"
+        "“Every setback is a setup for a comeback.”",
       ],
       retry: "🔁 Retry Payment",
-      backToCatalog: "🏠 Back to Catalog"
+      backToCatalog: "🏠 Back to Catalog",
     },
     aboutPage: {
       heroTitle: "Welcome to My Store",
       heroSubtitle: "Design Your Perfect Machine. Your Laptop, Your Rules.",
       promiseTitle: "Our Promise",
-      promiseText: "We believe technology should adapt to you, not the other way around. My Store's Laptop Configurator is built for those who demand the extraordinary.",
+      promiseText:
+        "We believe technology should adapt to you, not the other way around. My Store's Laptop Configurator is built for those who demand the extraordinary.",
       howItWorksTitle: "How Configuration Works",
       steps: [
-        { title: "Pick Your Base", desc: "Start with trusted models from top brands." },
-        { title: "Customize Features", desc: "Select RAM, storage, GPU, color, keyboard lighting and more." },
-        { title: "Preview & Order", desc: "Get transparent pricing and seamless checkout." }
+        {
+          title: "Pick Your Base",
+          desc: "Start with trusted models from top brands.",
+        },
+        {
+          title: "Customize Features",
+          desc: "Select RAM, storage, GPU, color, keyboard lighting and more.",
+        },
+        {
+          title: "Preview & Order",
+          desc: "Get transparent pricing and seamless checkout.",
+        },
       ],
       ctaTitle: "Begin Your Journey",
-      ctaButton: "Configure Now"
+      ctaButton: "Configure Now",
     },
     faqPage: {
       title: "❓ Frequently Asked Questions",
       items: [
         {
           question: "How do I customize my laptop?",
-          answer: "Choose your model, pick extra options (RAM, Storage, Color, etc), and see live pricing updates. Then add to cart!"
+          answer:
+            "Choose your model, pick extra options (RAM, Storage, Color, etc), and see live pricing updates. Then add to cart!",
         },
         {
           question: "What payment methods do you accept?",
-          answer: "We accept credit/debit cards, PayPal, Apple Pay, and even Cash on Delivery in select regions."
+          answer:
+            "We accept credit/debit cards, PayPal, Apple Pay, and even Cash on Delivery in select regions.",
         },
         {
           question: "How long does shipping take?",
-          answer: "Standard shipping is 5–7 business days. Express options are available for faster delivery."
+          answer:
+            "Standard shipping is 5–7 business days. Express options are available for faster delivery.",
         },
         {
           question: "Can I track my order?",
-          answer: "Yes! Once your order ships, you'll receive a tracking link by email."
+          answer:
+            "Yes! Once your order ships, you'll receive a tracking link by email.",
         },
         {
           question: "How can I contact support?",
-          answer: "You can reach us via the Contact page or email us at support@customlaptops.com."
-        }
-      ]
+          answer:
+            "You can reach us via the Contact page or email us at support@customlaptops.com.",
+        },
+      ],
     },
     contactPage: {
       title: "💬 Contact & Support",
-      subtitle: "We're online 24/7. Leave us a message and our agent will respond soon!",
+      subtitle:
+        "We're online 24/7. Leave us a message and our agent will respond soon!",
       agentStatus: "🟢 Support Agent Status: Online",
       placeholders: {
         name: "Your Name *",
         email: "Your Email *",
-        message: "Your Message (max 300 chars) *"
+        message: "Your Message (max 300 chars) *",
       },
       subjectLabel: "Subject",
       subjects: [
         "General Inquiry",
         "Billing Issue",
         "Technical Support",
-        "Feedback / Suggestion"
+        "Feedback / Suggestion",
       ],
       priorityLabel: "Priority:",
       priorities: ["Low", "Medium", "High"],
       sending: "Sending...",
       sendButton: "Send Message",
       requiredError: "❌ Please fill in all required fields.",
-      successMessage: "✅ Your message has been sent! We will reply shortly."
+      successMessage: "✅ Your message has been sent! We will reply shortly.",
     },
     footer: {
-      brandTitle: 'Laptop Configurator Pro',
-      brandSlogan: 'Build your dream machine with us.',
-      quickLinks: 'Quick Links',
+      brandTitle: "Laptop Configurator Pro",
+      brandSlogan: "Build your dream machine with us.",
+      quickLinks: "Quick Links",
       links: {
-        catalog: 'Catalog',
-        about: 'About Us',
-        faq: 'FAQ',
-        contact: 'Contact'
+        catalog: "Catalog",
+        about: "About Us",
+        faq: "FAQ",
+        contact: "Contact",
       },
-      connect: 'Connect with us',
-      copyright: 'Laptop Configurator Pro. All Rights Reserved.'
+      connect: "Connect with us",
+      copyright: "Laptop Configurator Pro. All Rights Reserved.",
     },
     wishlistPage: {
       title: "My Wishlist ❤️",
@@ -218,7 +234,7 @@ export const languageData = {
         price: "Price",
         stock: "Stock Status",
         action: "Action",
-        remove: "Remove"
+        remove: "Remove",
       },
       makeOffer: "Make an Offer",
       offerFor: "Make an Offer for",
@@ -231,7 +247,7 @@ export const languageData = {
       inStock: "✔ In Stock",
       outOfStock: "✖ Out of Stock",
       addToCart: "Add to Cart",
-      contactUs: "Contact Us"
+      contactUs: "Contact Us",
     },
     adminPage: {
       loading: "Loading...",
@@ -253,6 +269,8 @@ export const languageData = {
         viewUsers: "View Users",
         viewProducts: "View Products",
         viewOrders: "View Orders",
+        adminPanel: "Admin Panel",
+        dashboard: "Dashboard",
         newProduct: "New Product",
         cancelAll: "Cancel All Orders",
         changeRole: "Change Role",
@@ -262,7 +280,17 @@ export const languageData = {
         create: "Create",
         deleteCategory: "Delete",
         saveChanges: "Save Changes",
-        viewLogs: "View Logs"
+        viewLogs: "View Logs",
+      },
+      dashboard: {
+        totalUsers: "Total Users",
+        totalProducts: "Total Products",
+        totalOrders: "Total Orders",
+        revenue: "Revenue",
+        revenueAnalytics: "Revenue Analytics",
+        productsByCategory: "Products By Category",
+        lowStock: " Low Stock",
+        latestOrders: " Latest Orders",
       },
       startConfiguration: "Start Configuration",
       addToCompare: "Add to Compare",
@@ -272,7 +300,7 @@ export const languageData = {
         changeRoleTitle: "Change Role for",
         editProduct: "Edit Product",
         newProduct: "New Product",
-        newCategory: "Create New Category"
+        newCategory: "Create New Category",
       },
       placeholders: {
         search: "Search...",
@@ -283,28 +311,28 @@ export const languageData = {
         imageUrl: "Image URL",
         selectCategory: "Select Category",
         allCategories: "All Categories",
-        categoryName: "Category Name"
+        categoryName: "Category Name",
       },
       sort: {
         az: "Name A-Z",
         za: "Name Z-A",
         priceAsc: "Price Low-High",
-        priceDesc: "Price High-Low"
-      }
-    }
+        priceDesc: "Price High-Low",
+      },
+    },
   },
   az: {
-    home: 'Ev',
-    catalog: 'Kataloq',
-    cart: 'Səbət',
-    checkout: 'Ödəmə',
-    logout: 'Çıxış',
-    language: 'Dil',
-    hello: 'Salam',
-    orderhistory: 'Sifariş Tarixi',
-    faq: 'Tez-tez Verilən Suallar',
-    contact: 'Əlaqə',
-    aboutus: 'Haqqımızda',
+    home: "Ev",
+    catalog: "Kataloq",
+    cart: "Səbət",
+    checkout: "Ödəmə",
+    logout: "Çıxış",
+    language: "Dil",
+    hello: "Salam",
+    orderhistory: "Sifariş Tarixi",
+    faq: "Tez-tez Verilən Suallar",
+    contact: "Əlaqə",
+    aboutus: "Haqqımızda",
     more: "daha çox",
     logo: "Mənim mağazam",
     OpenAIChatbot: "OpenAI Chatbot",
@@ -317,28 +345,28 @@ export const languageData = {
       priceLowHigh: "Qiymət: Aşağı → Yüksək",
       priceHighLow: "Qiymət: Yüksək → Aşağı",
       noResults: "Məhsul tapılmadı.",
-      loading: "Yüklənir..."
+      loading: "Yüklənir...",
     },
     productDetails: {
-      home: 'Ev',
-      catalog: 'Kataloq',
-      inStock: 'Stokda var',
-      outOfStock: 'Stokda yoxdur',
-      price: 'Qiymət',
-      reviews: 'rəylər',
-      brand: 'Brend',
-      processor: 'Prosessor',
-      ram: 'RAM',
-      storage: 'Yaddaş',
-      display: 'Ekran',
-      gpu: 'Qrafika',
-      configure: 'Bu Noutbuku Konfiqurasiya Et',
-      share: 'Paylaş',
-      copied: 'Link kopyalandı!',
-      youMayAlsoLike: 'Bunlar da Sizi Maraqlandıra bilər',
-      loading: 'Yüklənir...',
-      notFound: 'Məhsul tapılmadı.',
-      integre: "İnteqrasiya edilmiş"
+      home: "Ev",
+      catalog: "Kataloq",
+      inStock: "Stokda var",
+      outOfStock: "Stokda yoxdur",
+      price: "Qiymət",
+      reviews: "rəylər",
+      brand: "Brend",
+      processor: "Prosessor",
+      ram: "RAM",
+      storage: "Yaddaş",
+      display: "Ekran",
+      gpu: "Qrafika",
+      configure: "Bu Noutbuku Konfiqurasiya Et",
+      share: "Paylaş",
+      copied: "Link kopyalandı!",
+      youMayAlsoLike: "Bunlar da Sizi Maraqlandıra bilər",
+      loading: "Yüklənir...",
+      notFound: "Məhsul tapılmadı.",
+      integre: "İnteqrasiya edilmiş",
     },
     checkoutPage: {
       checkout: "Ödəmə",
@@ -369,14 +397,15 @@ export const languageData = {
       expiryDate: "Bitmə Tarixi",
       cvv: "CVV",
       pay: "✅ Ödə",
-      failedOrder: "❌ Sifarişi tamamlamaq mümkün olmadı. Zəhmət olmasa yenidən yoxlayın."
+      failedOrder:
+        "❌ Sifarişi tamamlamaq mümkün olmadı. Zəhmət olmasa yenidən yoxlayın.",
     },
     productConfigure: {
-      loading: 'Yüklənir...',
-      basePrice: 'Əsas Qiymət',
-      configureTitle: 'Noutbukunuzu Konfiqurasiya Edin',
-      totalPrice: 'Ümumi Qiymət',
-      addToCart: 'Səbətə əlavə et'
+      loading: "Yüklənir...",
+      basePrice: "Əsas Qiymət",
+      configureTitle: "Noutbukunuzu Konfiqurasiya Edin",
+      totalPrice: "Ümumi Qiymət",
+      addToCart: "Səbətə əlavə et",
     },
     cartPage: {
       yourCart: "🛒 Səbətiniz",
@@ -389,7 +418,7 @@ export const languageData = {
       totalForItem: "Məhsulun Cəmi",
       total: "Cəmi",
       proceed: "Ödəməyə Keç",
-      remove: "Sil"
+      remove: "Sil",
     },
     ordersPage: {
       title: "Mənim Sifarişlərim",
@@ -402,82 +431,100 @@ export const languageData = {
       unknownProduct: "Bilinməyən Məhsul",
       cancelledStatus: "Ləğv Edildi",
       pendingStatus: "Gözləmədə",
-      paidStatus: "Ödənildi"
+      paidStatus: "Ödənildi",
     },
 
     successPage: {
       title: "✅ Ödəniş Uğurludur!",
-      message: "Sifarişiniz qəbul edildi. Alış-veriş etdiyiniz üçün təşəkkürlər!",
+      message:
+        "Sifarişiniz qəbul edildi. Alış-veriş etdiyiniz üçün təşəkkürlər!",
       orderNumber: "Sifariş Nömrəsi",
       confirmation: "Təsdiq e-poçtunuz göndərildi.",
       backToCatalog: "🏠 Kataloqa Qayıt",
       viewOrders: "📦 Sifarişlərim",
       redirecting: "Kataloqa yönləndirilir",
-      seconds: "saniyə..."
+      seconds: "saniyə...",
     },
     cancelPage: {
       title: "❌ Ödəniş Ləğv Olundu",
-      message: "Ödənişiniz ləğv olundu. Narahat olmayın – yenidən cəhd edə bilərsiniz!",
+      message:
+        "Ödənişiniz ləğv olundu. Narahat olmayın – yenidən cəhd edə bilərsiniz!",
       quotes: [
         "“Uğursuzluq sadəcə yenidən başlama fürsətidir.”",
         "“Narahat olmayın! Ən yaxşılar da bəzən uduzur.”",
         "“Yenidən cəhd et və uğur sənin olacaq!”",
-        "“Hər geriləmə bir dönüş üçün fürsətdir.”"
+        "“Hər geriləmə bir dönüş üçün fürsətdir.”",
       ],
       retry: "🔁 Yenidən Cəhd Et",
-      backToCatalog: "🏠 Kataloqa Qayıt"
+      backToCatalog: "🏠 Kataloqa Qayıt",
     },
     aboutPage: {
       heroTitle: "My Store-a Xoş Gəlmisiniz",
-      heroSubtitle: "Öz ideal noutbukunuzu dizayn edin. Seçim sizin əlinizdədir.",
+      heroSubtitle:
+        "Öz ideal noutbukunuzu dizayn edin. Seçim sizin əlinizdədir.",
       promiseTitle: "Bizim Vədimiz",
-      promiseText: "Texnologiyanın sizə uyğunlaşmalı olduğuna inanırıq. My Store-un Laptop Konfiquratoru qeyri-adi təcrübə axtaranlar üçün qurulub.",
+      promiseText:
+        "Texnologiyanın sizə uyğunlaşmalı olduğuna inanırıq. My Store-un Laptop Konfiquratoru qeyri-adi təcrübə axtaranlar üçün qurulub.",
       howItWorksTitle: "Konfiqurasiya Necə İşləyir",
       steps: [
-        { title: "Əsas Modeli Seçin", desc: "Ən yaxşı brendlərin etibarlı modellərindən başlayın." },
-        { title: "Xüsusiyyətləri Fərdiləşdirin", desc: "RAM, yaddaş, GPU, rəng, klaviatura işığı və daha çoxunu seçin." },
-        { title: "Önizləyin və Sifariş Edin", desc: "Tam şəffaf qiymətlərlə rahat sifariş verin." }
+        {
+          title: "Əsas Modeli Seçin",
+          desc: "Ən yaxşı brendlərin etibarlı modellərindən başlayın.",
+        },
+        {
+          title: "Xüsusiyyətləri Fərdiləşdirin",
+          desc: "RAM, yaddaş, GPU, rəng, klaviatura işığı və daha çoxunu seçin.",
+        },
+        {
+          title: "Önizləyin və Sifariş Edin",
+          desc: "Tam şəffaf qiymətlərlə rahat sifariş verin.",
+        },
       ],
       ctaTitle: "Səyahətə Başlayın",
-      ctaButton: "İndi Konfiqurasiya Et"
+      ctaButton: "İndi Konfiqurasiya Et",
     },
     footer: {
-      brandTitle: 'Laptop Konfiquratoru Pro',
-      brandSlogan: 'Xəyalınızdakı noutbuku bizimlə qurun.',
-      quickLinks: 'Sürətli keçidlər',
+      brandTitle: "Laptop Konfiquratoru Pro",
+      brandSlogan: "Xəyalınızdakı noutbuku bizimlə qurun.",
+      quickLinks: "Sürətli keçidlər",
       links: {
-        catalog: 'Kataloq',
-        cart: 'Səbət',
-        faq: 'Tez-tez verilən suallar',
-        contact: 'Əlaqə'
+        catalog: "Kataloq",
+        cart: "Səbət",
+        faq: "Tez-tez verilən suallar",
+        contact: "Əlaqə",
       },
-      connect: 'Bizimlə əlaqə',
-      copyright: 'Laptop Konfiquratoru Pro. Bütün hüquqlar qorunur.'
+      connect: "Bizimlə əlaqə",
+      copyright: "Laptop Konfiquratoru Pro. Bütün hüquqlar qorunur.",
     },
     faqPage: {
       title: "❓ Tez-Tez Verilən Suallar",
       items: [
         {
           question: "Noutbuku necə fərdiləşdirə bilərəm?",
-          answer: "Modelinizi seçin, əlavə variantları (RAM, Yaddaş, Rəng və s.) seçin və canlı qiymət yeniləmələrini izləyin. Sonra səbətə əlavə edin!"
+          answer:
+            "Modelinizi seçin, əlavə variantları (RAM, Yaddaş, Rəng və s.) seçin və canlı qiymət yeniləmələrini izləyin. Sonra səbətə əlavə edin!",
         },
         {
           question: "Hansı ödəniş metodları mövcuddur?",
-          answer: "Kredit/debet kartları, PayPal, Apple Pay və bəzi bölgələrdə Nağd Ödəniş qəbul edirik."
+          answer:
+            "Kredit/debet kartları, PayPal, Apple Pay və bəzi bölgələrdə Nağd Ödəniş qəbul edirik.",
         },
         {
           question: "Çatdırılma nə qədər çəkir?",
-          answer: "Standart çatdırılma 5–7 iş günü çəkir. Sürətli çatdırılma variantları mövcuddur."
+          answer:
+            "Standart çatdırılma 5–7 iş günü çəkir. Sürətli çatdırılma variantları mövcuddur.",
         },
         {
           question: "Sifarişi necə izləyə bilərəm?",
-          answer: "Bəli! Sifarişiniz göndərildikdə sizə e-poçt vasitəsilə izləmə linki göndəriləcək."
+          answer:
+            "Bəli! Sifarişiniz göndərildikdə sizə e-poçt vasitəsilə izləmə linki göndəriləcək.",
         },
         {
           question: "Dəstək xidməti ilə necə əlaqə saxlaya bilərəm?",
-          answer: "Əlaqə səhifəmizdən və ya support@customlaptops.com ünvanına yazaraq bizimlə əlaqə saxlaya bilərsiniz."
-        }
-      ]
+          answer:
+            "Əlaqə səhifəmizdən və ya support@customlaptops.com ünvanına yazaraq bizimlə əlaqə saxlaya bilərsiniz.",
+        },
+      ],
     },
     wishlistPage: {
       title: "Arzu Siyahım ❤️",
@@ -488,7 +535,7 @@ export const languageData = {
         price: "Qiymət",
         stock: "Anbar Statusu",
         action: "Əməliyyat",
-        remove: "Sil"
+        remove: "Sil",
       },
       makeOffer: "Təklif göndər",
       offerFor: "Təklif göndər:",
@@ -501,7 +548,7 @@ export const languageData = {
       inStock: "✔ Anbarda var",
       outOfStock: "✖ Anbarda yoxdur",
       addToCart: "Səbətə əlavə et",
-      contactUs: "Bizimlə əlaqə"
+      contactUs: "Bizimlə əlaqə",
     },
     contactPage: {
       title: "💬 Əlaqə və Dəstək",
@@ -510,21 +557,21 @@ export const languageData = {
       placeholders: {
         name: "Adınız *",
         email: "Email *",
-        message: "Mesajınız (maksimum 300 simvol) *"
+        message: "Mesajınız (maksimum 300 simvol) *",
       },
       subjectLabel: "Mövzu",
       subjects: [
         "Ümumi Sorğu",
         "Ödəniş Problemi",
         "Texniki Dəstək",
-        "Rəy / Təklif"
+        "Rəy / Təklif",
       ],
       priorityLabel: "Əhəmiyyət:",
       priorities: ["Aşağı", "Orta", "Yüksək"],
       sending: "Göndərilir...",
       sendButton: "Mesaj Göndər",
       requiredError: "❌ Zəhmət olmasa bütün vacib sahələri doldurun.",
-      successMessage: "✅ Mesajınız göndərildi! Tezliklə cavab verəcəyik."
+      successMessage: "✅ Mesajınız göndərildi! Tezliklə cavab verəcəyik.",
     },
     adminPage: {
       loading: "Yüklənir...",
@@ -547,6 +594,8 @@ export const languageData = {
         newCategory: "Yeni kateqoriya",
         viewProducts: "Məhsullara Bax",
         viewOrders: "Sifarişlərə Bax",
+        adminPanel: "Admin Panel",
+        dashboard: "İdarə Paneli",
         newProduct: "Yeni Məhsul",
         cancelAll: "Bütün Sifarişləri Ləğv Et",
         changeRole: "Rol Dəyiş",
@@ -555,7 +604,17 @@ export const languageData = {
         create: "Yarat",
         saveChanges: "Dəyişiklikləri Saxla",
         deleteCategory: "Sil",
-        viewLogs: "Günlüklərə Baxın"
+        viewLogs: "Günlüklərə Baxın",
+      },
+      dashboard: {
+        totalUsers: "Ümumi İstifadəçi",
+        totalProducts: "Ümumi Məhsul",
+        totalOrders: "Ümumi Sifariş",
+        revenue: "Gəlir",
+        revenueAnalytics: "Gəlir Analitikası",
+        productsByCategory: "Kateqoriyalar üzrə Məhsullar",
+        lowStock: " Azalan Stok",
+        latestOrders: " Son Sifarişlər",
       },
       logsTitle: "Sistem Qeydləri",
       noLogs: "Heç bir qeyd tapılmadı",
@@ -563,7 +622,7 @@ export const languageData = {
         changeRoleTitle: "Rol Dəyişdir: ",
         editProduct: "Məhsulu Redaktə Et",
         newProduct: "Yeni Məhsul",
-        newCategory: "Yeni kateqoriya yarat"
+        newCategory: "Yeni kateqoriya yarat",
       },
       placeholders: {
         search: "Axtar...",
@@ -574,28 +633,28 @@ export const languageData = {
         imageUrl: "Şəkil URL",
         selectCategory: "Kateqoriyanı seç",
         allCategories: "Bütün kateqoriyalar",
-        categoryName: "Kateqoriya adı"
+        categoryName: "Kateqoriya adı",
       },
       sort: {
         az: "Ad A-Z",
         za: "Ad Z-A",
         priceAsc: "Qiymət Aşağı-Yuxarı",
-        priceDesc: "Qiymət Yuxarı-Aşağı"
-      }
-    }
+        priceDesc: "Qiymət Yuxarı-Aşağı",
+      },
+    },
   },
   ru: {
-    home: 'Дом',
-    catalog: 'Каталог',
-    cart: 'Корзина',
-    checkout: 'Оформление',
-    logout: 'Выйти',
-    language: 'Язык',
-    hello: 'Привет',
-    orderhistory: 'История заказов',
-    faq: 'Часто задаваемые вопросы',
-    contact: 'Контакты',
-    aboutus: 'О нас',
+    home: "Дом",
+    catalog: "Каталог",
+    cart: "Корзина",
+    checkout: "Оформление",
+    logout: "Выйти",
+    language: "Язык",
+    hello: "Привет",
+    orderhistory: "История заказов",
+    faq: "Часто задаваемые вопросы",
+    contact: "Контакты",
+    aboutus: "О нас",
     more: "более",
     logo: "мой магазин",
     OpenAIChatbot: "Чат-бот OpenAI",
@@ -608,7 +667,7 @@ export const languageData = {
       priceLowHigh: "Цена: низкая → высокая",
       priceHighLow: "Цена: высокая → низкая",
       noResults: "Продукты не найдены.",
-      loading: "Загрузка..."
+      loading: "Загрузка...",
     },
     checkoutPage: {
       checkout: "Оплата",
@@ -639,41 +698,41 @@ export const languageData = {
       expiryDate: "Срок действия",
       cvv: "CVV",
       pay: "✅ Оплатить",
-      failedOrder: "❌ Не удалось оформить заказ. Попробуйте еще раз."
+      failedOrder: "❌ Не удалось оформить заказ. Попробуйте еще раз.",
     },
     footer: {
-      brandTitle: 'Конфигуратор Ноутбуков Pro',
-      brandSlogan: 'Создай свой идеальный ноутбук с нами.',
-      quickLinks: 'Быстрые ссылки',
+      brandTitle: "Конфигуратор Ноутбуков Pro",
+      brandSlogan: "Создай свой идеальный ноутбук с нами.",
+      quickLinks: "Быстрые ссылки",
       links: {
-        catalog: 'Каталог',
-        cart: 'Корзина',
-        faq: 'Вопросы и ответы',
-        contact: 'Контакты'
+        catalog: "Каталог",
+        cart: "Корзина",
+        faq: "Вопросы и ответы",
+        contact: "Контакты",
       },
-      connect: 'Связаться с нами',
-      copyright: 'Конфигуратор Ноутбуков Pro. Все права защищены.'
+      connect: "Связаться с нами",
+      copyright: "Конфигуратор Ноутбуков Pro. Все права защищены.",
     },
     productDetails: {
-      home: 'Главная',
-      catalog: 'Каталог',
-      inStock: 'В наличии',
-      outOfStock: 'Нет в наличии',
-      price: 'Цена',
-      reviews: 'отзывов',
-      brand: 'Бренд',
-      processor: 'Процессор',
-      ram: 'ОЗУ',
-      storage: 'Хранилище',
-      display: 'Экран',
-      gpu: 'Графика',
-      configure: 'Настроить этот ноутбук',
-      share: 'Поделиться',
-      copied: 'Ссылка скопирована!',
-      youMayAlsoLike: 'Вам также может понравиться',
-      loading: 'Загрузка...',
-      notFound: 'Товар не найден.',
-      integre: "Интегрированный"
+      home: "Главная",
+      catalog: "Каталог",
+      inStock: "В наличии",
+      outOfStock: "Нет в наличии",
+      price: "Цена",
+      reviews: "отзывов",
+      brand: "Бренд",
+      processor: "Процессор",
+      ram: "ОЗУ",
+      storage: "Хранилище",
+      display: "Экран",
+      gpu: "Графика",
+      configure: "Настроить этот ноутбук",
+      share: "Поделиться",
+      copied: "Ссылка скопирована!",
+      youMayAlsoLike: "Вам также может понравиться",
+      loading: "Загрузка...",
+      notFound: "Товар не найден.",
+      integre: "Интегрированный",
     },
     wishlistPage: {
       title: "Мой список желаний ❤️",
@@ -684,7 +743,7 @@ export const languageData = {
         price: "Цена",
         stock: "Наличие",
         action: "Действие",
-        remove: "Удалить"
+        remove: "Удалить",
       },
       makeOffer: "Сделать предложение",
       offerFor: "Сделать предложение для",
@@ -697,18 +756,19 @@ export const languageData = {
       inStock: "✔ В наличии",
       outOfStock: "✖ Нет в наличии",
       addToCart: "Добавить в корзину",
-      contactUs: "Связаться с нами"
+      contactUs: "Связаться с нами",
     },
     productConfigure: {
-      loading: 'Загрузка...',
-      basePrice: 'Базовая цена',
-      configureTitle: 'Настройте свой ноутбук',
-      totalPrice: 'Итоговая цена',
-      addToCart: 'Добавить в корзину'
+      loading: "Загрузка...",
+      basePrice: "Базовая цена",
+      configureTitle: "Настройте свой ноутбук",
+      totalPrice: "Итоговая цена",
+      addToCart: "Добавить в корзину",
     },
     cartPage: {
       yourCart: "🛒 Ваша корзина",
-      emptyMessage: "Ваша корзина пуста. Начните выбирать и настраивать товары!",
+      emptyMessage:
+        "Ваша корзина пуста. Начните выбирать и настраивать товары!",
       explore: "Просмотреть товары",
       clearCart: "🗑️ Очистить корзину",
       basePrice: "Базовая цена",
@@ -717,7 +777,7 @@ export const languageData = {
       totalForItem: "Итого за товар",
       total: "Итого",
       proceed: "Перейти к оплате",
-      remove: "Удалить"
+      remove: "Удалить",
     },
     ordersPage: {
       title: "Мои заказы",
@@ -730,9 +790,8 @@ export const languageData = {
       unknownProduct: "Неизвестный товар",
       cancelledStatus: "Отменено",
       pendingStatus: "В ожидании",
-      paidStatus: "Оплачено"
-    }
-    ,
+      paidStatus: "Оплачено",
+    },
     successPage: {
       title: "✅ Оплата успешна!",
       message: "Ваш заказ был размещен. Спасибо за покупку!",
@@ -741,69 +800,85 @@ export const languageData = {
       backToCatalog: "🏠 Назад в каталог",
       viewOrders: "📦 Мои заказы",
       redirecting: "Перенаправление в каталог через",
-      seconds: "секунд..."
+      seconds: "секунд...",
     },
     aboutPage: {
       heroTitle: "Добро пожаловать в My Store",
       heroSubtitle: "Создайте свой идеальный ноутбук. Ваши правила.",
       promiseTitle: "Наше Обещание",
-      promiseText: "Мы считаем, что технологии должны подстраиваться под вас. Конфигуратор ноутбуков My Store создан для тех, кто требует исключительного.",
+      promiseText:
+        "Мы считаем, что технологии должны подстраиваться под вас. Конфигуратор ноутбуков My Store создан для тех, кто требует исключительного.",
       howItWorksTitle: "Как Работает Конфигуратор",
       steps: [
-        { title: "Выберите Базу", desc: "Начните с проверенных моделей ведущих брендов." },
-        { title: "Настройте Характеристики", desc: "Выберите ОЗУ, хранилище, GPU, цвет, подсветку клавиатуры и многое другое." },
-        { title: "Просмотр и Заказ", desc: "Прозрачные цены и удобное оформление заказа." }
+        {
+          title: "Выберите Базу",
+          desc: "Начните с проверенных моделей ведущих брендов.",
+        },
+        {
+          title: "Настройте Характеристики",
+          desc: "Выберите ОЗУ, хранилище, GPU, цвет, подсветку клавиатуры и многое другое.",
+        },
+        {
+          title: "Просмотр и Заказ",
+          desc: "Прозрачные цены и удобное оформление заказа.",
+        },
       ],
       ctaTitle: "Начните Путешествие",
-      ctaButton: "Настроить Сейчас"
+      ctaButton: "Настроить Сейчас",
     },
     faqPage: {
       title: "❓ Часто задаваемые вопросы",
       items: [
         {
           question: "Как настроить мой ноутбук?",
-          answer: "Выберите модель, добавьте опции (RAM, Память, Цвет и т.д.) и следите за обновлением цены в реальном времени. Затем добавьте в корзину!"
+          answer:
+            "Выберите модель, добавьте опции (RAM, Память, Цвет и т.д.) и следите за обновлением цены в реальном времени. Затем добавьте в корзину!",
         },
         {
           question: "Какие способы оплаты вы принимаете?",
-          answer: "Мы принимаем кредитные/дебетовые карты, PayPal, Apple Pay и даже оплату при получении в некоторых регионах."
+          answer:
+            "Мы принимаем кредитные/дебетовые карты, PayPal, Apple Pay и даже оплату при получении в некоторых регионах.",
         },
         {
           question: "Сколько времени занимает доставка?",
-          answer: "Стандартная доставка — 5–7 рабочих дней. Доступны варианты экспресс-доставки."
+          answer:
+            "Стандартная доставка — 5–7 рабочих дней. Доступны варианты экспресс-доставки.",
         },
         {
           question: "Могу ли я отследить заказ?",
-          answer: "Да! После отправки заказа вы получите ссылку для отслеживания по электронной почте."
+          answer:
+            "Да! После отправки заказа вы получите ссылку для отслеживания по электронной почте.",
         },
         {
           question: "Как связаться с поддержкой?",
-          answer: "Вы можете написать нам через страницу Контакты или по адресу support@customlaptops.com."
-        }
-      ]
+          answer:
+            "Вы можете написать нам через страницу Контакты или по адресу support@customlaptops.com.",
+        },
+      ],
     },
     contactPage: {
       title: "💬 Контакт и Поддержка",
-      subtitle: "Мы онлайн 24/7. Оставьте сообщение, и наш агент скоро ответит!",
+      subtitle:
+        "Мы онлайн 24/7. Оставьте сообщение, и наш агент скоро ответит!",
       agentStatus: "🟢 Статус агента поддержки: Онлайн",
       placeholders: {
         name: "Ваше имя *",
         email: "Ваш Email *",
-        message: "Ваше сообщение (макс 300 символов) *"
+        message: "Ваше сообщение (макс 300 символов) *",
       },
       subjectLabel: "Тема",
       subjects: [
         "Общий вопрос",
         "Проблема с оплатой",
         "Техническая поддержка",
-        "Отзыв / Предложение"
+        "Отзыв / Предложение",
       ],
       priorityLabel: "Приоритет:",
       priorities: ["Низкий", "Средний", "Высокий"],
       sending: "Отправка...",
       sendButton: "Отправить сообщение",
       requiredError: "❌ Пожалуйста, заполните все обязательные поля.",
-      successMessage: "✅ Ваше сообщение отправлено! Мы скоро ответим."
+      successMessage: "✅ Ваше сообщение отправлено! Мы скоро ответим.",
     },
     adminPage: {
       loading: "Загрузка...",
@@ -826,6 +901,8 @@ export const languageData = {
         viewProducts: "Посмотреть товары",
         viewOrders: "Посмотреть заказы",
         newProduct: "Новый товар",
+        adminPanel: "Админ Панель",
+        dashboard: "Дашборд",
         cancelAll: "Отменить все заказы",
         changeRole: "Изменить роль",
         save: "Сохранить",
@@ -834,13 +911,23 @@ export const languageData = {
         newCategory: "Новая категория",
         saveChanges: "Сохранить изменения",
         deleteCategory: "Удалить",
-        viewLogs: "Просмотреть журналы"
+        viewLogs: "Просмотреть журналы",
+      },
+      dashboard: {
+        totalUsers: "Всего пользователей",
+        totalProducts: "Всего товаров",
+        totalOrders: "Всего заказов",
+        revenue: "Выручка",
+        revenueAnalytics: "Аналитика выручки",
+        productsByCategory: "Товары по категориям",
+        lowStock: " Низкий запас",
+        latestOrders: " Последние заказы",
       },
       modals: {
         changeRoleTitle: "Изменить роль для",
         editProduct: "Редактировать товар",
         newProduct: "Новый товар",
-        newCategory: "Создать новую категорию"
+        newCategory: "Создать новую категорию",
       },
       logsTitle: "Системные журналы",
       noLogs: "Журналы не найдены",
@@ -853,29 +940,33 @@ export const languageData = {
         imageUrl: "URL изображения",
         selectCategory: "Выберите категорию",
         allCategories: "Все категории",
-        categoryName: "Название категории"
+        categoryName: "Название категории",
       },
       sort: {
         az: "Название A-Z",
         za: "Название Z-A",
         priceAsc: "Цена по возрастанию",
-        priceDesc: "Цена по убыванию"
-      }
-    }
-  }
+        priceDesc: "Цена по убыванию",
+      },
+    },
+  },
 };
 const LanguageContext = createContext();
 
 export const LanguageProvider = ({ children }) => {
-  const [language, setLanguage] = useState(localStorage.getItem('appLanguage') || 'en');
+  const [language, setLanguage] = useState(
+    localStorage.getItem("appLanguage") || "en",
+  );
 
   const changeLanguage = (lang) => {
     setLanguage(lang);
-    localStorage.setItem('appLanguage', lang);
+    localStorage.setItem("appLanguage", lang);
   };
 
   return (
-    <LanguageContext.Provider value={{ language, changeLanguage, languageData }}>
+    <LanguageContext.Provider
+      value={{ language, changeLanguage, languageData }}
+    >
       {children}
     </LanguageContext.Provider>
   );

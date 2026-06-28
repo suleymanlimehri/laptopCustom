@@ -20,25 +20,42 @@ export default function ProductDetails() {
   const [copySuccess, setCopySuccess] = useState('');
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    const fetchProduct = async () => {
-      try {
-        const res = await axios.get(`http://localhost:5000/api/products/${id}`);
-        setProduct(res.data);
+useEffect(() => {
+  const fetchProduct = async () => {
+    try {
+      const res = await axios.get(`http://localhost:5000/api/products/${id}`);
+      setProduct(res.data);
 
-        const all = await axios.get(`http://localhost:5000/api/products`);
-        const others = all.data.filter(p => p._id !== id);
-        setRecommended(others.slice(0, 4));
+      const all = await axios.get(`http://localhost:5000/api/products`);
 
-        setLoading(false);
-      } catch (err) {
-        console.error(err);
-        setLoading(false);
-      }
-    };
+      const sameCategory = all.data.filter(
+        (p) =>
+          p._id !== res.data._id &&
+          p.category === res.data.category
+      );
 
-    fetchProduct();
-  }, [id]);
+      const otherProducts = all.data.filter(
+        (p) =>
+          p._id !== res.data._id &&
+          p.category !== res.data.category
+      );
+
+      const recommendedProducts = [
+        ...sameCategory,
+        ...otherProducts,
+      ].slice(0, 4);
+
+      setRecommended(recommendedProducts);
+
+      setLoading(false);
+    } catch (err) {
+      console.error(err);
+      setLoading(false);
+    }
+  };
+
+  fetchProduct();
+}, [id]);
 
   const handleConfigure = () => {
     if (Number(product?.stock) > 0) {

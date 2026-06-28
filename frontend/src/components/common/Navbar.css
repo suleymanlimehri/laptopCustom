@@ -120,6 +120,7 @@
   background-color: var(--secondary-bg);
   border: 1px solid var(--accent-color);
   border-radius: 4px;
+  width: 55px;
   color: var(--accent-color);
   font-weight: 500;
   font-size: 0.85rem;
