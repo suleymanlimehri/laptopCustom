@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { GoogleLogin } from '@react-oauth/google';
-import axios from 'axios';
+import axiosInstance from '../../axiosInstance';
 import './Login.css';
 
 export default function Login() {
@@ -20,7 +20,7 @@ export default function Login() {
   const handleLogin = async (e) => {
     e.preventDefault();
     try {
-      const res = await axios.post('http://localhost:5000/api/auth/login', { email, password });
+      const res = await axiosInstance.post('/api/auth/login', { email, password });
       processLogin(res);
     } catch (err) {
       setMessage(err.response?.data?.msg || 'Login failed');
@@ -29,7 +29,7 @@ export default function Login() {
 
  const handleGoogleSuccess = async (cred) => {
     try {
-      const res = await axios.post('http://localhost:5000/api/auth/google', {
+      const res = await axiosInstance.post('/api/auth/google', {
         token: cred.credential,  
       });
       localStorage.setItem('username', res.data.username);

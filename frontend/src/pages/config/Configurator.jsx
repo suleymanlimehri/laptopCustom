@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams, useNavigate, useLocation } from "react-router-dom";
-import axios from "axios";
+import axiosInstance from '../../axiosInstance';
 import { useLanguage } from "../../context/languageContext";
 import "./Configure.css";
 import { useTheme } from "../../context/ThemeContext";
@@ -23,7 +23,7 @@ export default function ProductConfigure() {
   useEffect(() => {
     const fetchProduct = async () => {
       try {
-        const res = await axios.get(`http://localhost:5000/api/products/${id}`);
+        const res = await axiosInstance.get(`/api/products/${id}`);
         setProduct(res.data);
 
         const initialOptions = {};

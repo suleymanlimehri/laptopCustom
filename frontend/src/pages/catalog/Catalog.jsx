@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import axios from 'axios';
+import axiosInstance from '../../axiosInstance';
 import { toast } from 'react-hot-toast';
 import { Switch } from '@mui/material';
 import { useLanguage } from '../../context/languageContext';
@@ -32,7 +32,7 @@ export default function Catalog() {
   useEffect(() => {
     const fetchProducts = async () => {
       try {
-        const res = await axios.get('http://localhost:5000/api/products');
+        const res = await axiosInstance.get('/api/products');
         setProducts(res.data);
         setFiltered(res.data);
         const brandList = [...new Set(res.data.map((p) => p.brand))].filter(Boolean);

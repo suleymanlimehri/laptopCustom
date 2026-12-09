@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import axios from 'axios';
+import axiosInstance from '../../axiosInstance';
 import './Chat.css';
 import { useLanguage } from '../../context/languageContext';
 
@@ -31,7 +31,7 @@ export default function ChatModal({ onClose }) {
     setError('');
 
     try {
-      const res = await axios.post('http://localhost:5000/api/chat', {
+      const res = await axiosInstance.post('/api/chat', {
         message: input.trim()
       });
 

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
-import axios from 'axios';
+import axiosInstance from '../../axiosInstance';
 import { FiShare2, FiHome } from 'react-icons/fi';
 import { Helmet } from 'react-helmet';
 import { useLanguage } from '../../context/languageContext';
@@ -23,10 +23,10 @@ export default function ProductDetails() {
 useEffect(() => {
   const fetchProduct = async () => {
     try {
-      const res = await axios.get(`http://localhost:5000/api/products/${id}`);
+      const res = await axiosInstance.get(`/api/products/${id}`);
       setProduct(res.data);
 
-      const all = await axios.get(`http://localhost:5000/api/products`);
+      const all = await axiosInstance.get('/api/products');
 
       const sameCategory = all.data.filter(
         (p) =>
