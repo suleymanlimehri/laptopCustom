@@ -40,30 +40,50 @@ export const register = async (req, res) => {
   }
 };
 
+
 export const login = async (req, res) => {
   try {
-    const { email, password } = req.body;
+    const email = req.body.email?.trim().toLowerCase();
+    const { password } = req.body;
 
     if (!email || !password) {
       return res.status(400).json({ msg: 'Please fill all fields' });
     }
 
     const user = await User.findOne({ email });
-    if (!user) return res.status(400).json({ msg: 'Invalid credentials' });
+    console.log("LOGIN CHECK:", {
+      email: user?.email,
+      role: user?.role,
+      hasPassword: !!user?.password,
+    });
+
+    if (!user) {
+      return res.status(400).json({ msg: 'Invalid credentials' });
+    }
+
     if (user.isBlocked) {
-      return res.status(403).json({ msg: 'This account has been blocked. Please contact support.' });
+      return res.status(403).json({
+        msg: 'This account has been blocked. Please contact support.'
+      });
     }
 
     if (!user.password) {
-      return res.status(400).json({ msg: 'This account was created via Google. Please login with Google.' });
+      return res.status(400).json({
+        msg: 'This account was created via Google. Please login with Google.'
+      });
     }
-
-
     const isMatch = await bcrypt.compare(password, user.password);
 
-    if (!isMatch) return res.status(400).json({ msg: 'Invalid credentials' });
+    console.log("PASSWORD CHECK:", {
+      isMatch,
+      enteredPasswordLength: password.length,
+    });
 
-    if (email === process.env.ADMIN_EMAIL && user.role !== 'admin') {
+    if (!isMatch) {
+      return res.status(400).json({ msg: 'Invalid credentials' });
+    }
+
+    if (email === process.env.ADMIN_EMAIL?.trim().toLowerCase()) {
       user.role = 'admin';
       await user.save();
     }
@@ -83,11 +103,13 @@ export const login = async (req, res) => {
       profileImage: user.profileImage,
       address: user.address
     });
+
   } catch (err) {
-    console.error(err);
+    console.error('Login Error:', err);
     res.status(500).json({ msg: 'Server error' });
   }
 };
+
 
 
 export const getProfile = async (req, res) => {

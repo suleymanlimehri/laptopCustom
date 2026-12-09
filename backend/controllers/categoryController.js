@@ -12,19 +12,35 @@ export const getAllCategories = async (req, res) => {
 
 export const createCategory = async (req, res) => {
   try {
-    const { name } = req.body;
-    if (!name) return res.status(400).json({ msg: 'Name is required' });
+    const name = req.body.name?.trim();
 
-    const existing = await Category.findOne({ name });
-    if (existing) return res.status(400).json({ msg: 'Category already exists' });
+    if (!name) {
+      return res.status(400).json({
+        msg: 'Kateqoriya adı boş ola bilməz!'
+      });
+    }
+
+    const existing = await Category.findOne({
+      name: { $regex: `^${name}$`, $options: 'i' }
+    });
+
+    if (existing) {
+      return res.status(400).json({
+        msg: 'Bu kateqoriya artıq mövcuddur!'
+      });
+    }
 
     const newCategory = new Category({ name });
     await newCategory.save();
 
     res.status(201).json(newCategory);
+
   } catch (err) {
-    console.error(err);
-    res.status(500).json({ msg: 'Error creating category' });
+    console.error("CREATE CATEGORY ERROR:", err);
+
+    res.status(500).json({
+      msg: 'Kateqoriya yaradılarkən server xətası baş verdi!'
+    });
   }
 };
 export const deleteCategory = async (req, res) => {
