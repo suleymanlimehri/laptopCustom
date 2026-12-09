@@ -317,7 +317,37 @@
 .remove-icon.light {
   color: #ef4444;
 }
+.wishlist-row {
+  grid-template-columns: 3fr 1fr 1fr 1fr 1fr;
+}
 
+.wishlist-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 25px;
+  position: relative;
+  z-index: 2;
+}
+
+.add-cell {
+  justify-content: center;
+}
+
+.add-btn {
+  cursor: pointer;
+  white-space: nowrap;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  .wishlist-row {
+    grid-template-columns: 1fr;
+  }
+
+  .wishlist-actions {
+    justify-content: center;
+  }
+}
 /* Mobile Responsive */
 @media (max-width: 768px) {
   .wishlist-row {

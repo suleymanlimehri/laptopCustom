@@ -7,7 +7,7 @@ export default function ChatModal({ onClose }) {
   const [messages, setMessages] = useState([
     {
       sender: 'bot',
-      text: '👋 Salam! Mən OpenAI Chatbotam. Laptoplar haqqında suallarınızı verə bilərsiniz.'
+     text: '👋 Salam! Mən Laptop AI köməkçisiyəm. Laptoplar haqqında suallarınızı verə bilərsiniz.'
     }
   ]);
   

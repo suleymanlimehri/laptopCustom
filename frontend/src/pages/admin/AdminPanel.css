@@ -76,8 +76,9 @@
 }
 .admin-main {
   flex: 1;
+  min-width: 0;
   padding: 30px;
-  overflow-y: auto;
+  overflow: visible;
   background-color: #181818;
 }
 .admin-section h2 {

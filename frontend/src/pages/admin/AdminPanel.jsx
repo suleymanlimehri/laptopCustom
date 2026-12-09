@@ -7,7 +7,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
-import toast from 'react-hot-toast';
+import toast from "react-hot-toast";
 import {
   ResponsiveContainer,
   AreaChart,
@@ -164,14 +164,18 @@ export default function AdminPanel() {
           headers: { Authorization: `Bearer ${token}` },
         },
       );
-      fetchCategories();
+
+      await fetchCategories();
       setNewCategoryName("");
       setShowCategoryModal(false);
+
+      toast.success("Yeni kateqoriya uğurla əlavə olundu!");
     } catch (err) {
-      console.error("Error creating category:", err);
-      alert(
-        "Error creating category: " +
-          (err?.response?.data?.error ?? err.message),
+      console.error("CATEGORY ERROR:", err);
+      console.log("SERVER RESPONSE:", err.response?.data);
+
+      toast.error(
+        err.response?.data?.msg || "Kateqoriya əlavə edilərkən xəta baş verdi!",
       );
     }
   };
@@ -180,10 +184,14 @@ export default function AdminPanel() {
       await axios.delete(`/api/categories/${id}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
-      fetchCategories();
+
+      await fetchCategories();
+      setCategoryToDelete("");
+
+      toast.success("Kateqoriya uğurla silindi!");
     } catch (err) {
       console.error("Error deleting category:", err);
-      alert("Error deleting category");
+      toast.error("Kateqoriya silinərkən xəta baş verdi!");
     }
   };
   const activeOrders = orders.filter((o) => o.status !== "cancelled");
@@ -506,49 +514,43 @@ export default function AdminPanel() {
               <div className="dashboard-widget">
                 <h3>📦 {t.dashboard.latestOrders}</h3>
 
-                {groupedRecentOrders.map(
-                  (item, index) => (
-                    (
-                      <div key={index} className="widget-row hover-group">
-                        {/* SUMMARY */}
-                        <div className="hover-summary">
-                          <span>
-                            {item.name} {item.count > 1 && `(${item.count})`}
-                          </span>
+                {groupedRecentOrders.map((item, index) => (
+                  <div key={index} className="widget-row hover-group">
+                    {/* SUMMARY */}
+                    <div className="hover-summary">
+                      <span>
+                        {item.name} {item.count > 1 && `(${item.count})`}
+                      </span>
 
-                          <strong>${item.total.toFixed(2)}</strong>
-                        </div>
+                      <strong>${item.total.toFixed(2)}</strong>
+                    </div>
 
-                        {/* POPOVER */}
-                        <div className="hover-popover">
-                          {(item.orders || []).map((order) => (
-                            <div key={order._id} className="popover-order">
-                              <div className="popover-date">
-                                {new Date(order.createdAt).toLocaleString()}
-                              </div>
+                    {/* POPOVER */}
+                    <div className="hover-popover">
+                      {(item.orders || []).map((order) => (
+                        <div key={order._id} className="popover-order">
+                          <div className="popover-date">
+                            {new Date(order.createdAt).toLocaleString()}
+                          </div>
 
-                              {(order.items || []).map((it, i) => (
-                                <div key={i} className="popover-item">
-                                  <span>
-                                    🛒 {it.product?.name || "Product"}
-                                  </span>
+                          {(order.items || []).map((it, i) => (
+                            <div key={i} className="popover-item">
+                              <span>🛒 {it.product?.name || "Product"}</span>
 
-                                  <span>
-                                    {it.quantity} × ${it.price}
-                                  </span>
-                                </div>
-                              ))}
-
-                              <div className="popover-total">
-                                💰 Total: ${order.totalAmount}
-                              </div>
+                              <span>
+                                {it.quantity} × ${it.price}
+                              </span>
                             </div>
                           ))}
+
+                          <div className="popover-total">
+                            💰 Total: ${order.totalAmount}
+                          </div>
                         </div>
-                      </div>
-                    )
-                  ),
-                )}
+                      ))}
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
           </section>
